@@ -42,4 +42,7 @@ web/pnpm-lock.yaml
 *.sqlite
 *.sqlite3
 worktrees/
-refs
+refs/
+dist
+ppp
+server/db
