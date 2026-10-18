@@ -54,14 +54,21 @@ func EmailTest(subject string, body string) error {
 //@return: error
 
 func send(to []string, subject string, body string) error {
-	from := global.GlobalConfig.From
-	nickname := global.GlobalConfig.Nickname
-	secret := global.GlobalConfig.Secret
-	host := global.GlobalConfig.Host
-	port := global.GlobalConfig.Port
-	isSSL := global.GlobalConfig.IsSSL
-	isLoginAuth := global.GlobalConfig.IsLoginAuth
+	return SendWithAccount(
+		global.GlobalConfig.From,
+		global.GlobalConfig.Nickname,
+		global.GlobalConfig.Secret,
+		global.GlobalConfig.Host,
+		global.GlobalConfig.Port,
+		global.GlobalConfig.IsSSL,
+		global.GlobalConfig.IsLoginAuth,
+		to,
+		subject,
+		body,
+	)
+}
 
+func SendWithAccount(from, nickname, secret, host string, port int, isSSL, isLoginAuth bool, to []string, subject, body string) error {
 	var auth smtp.Auth
 	if isLoginAuth {
 		auth = LoginAuth(from, secret)
@@ -77,14 +84,11 @@ func send(to []string, subject string, body string) error {
 	e.To = to
 	e.Subject = subject
 	e.HTML = []byte(body)
-	var err error
 	hostAddr := fmt.Sprintf("%s:%d", host, port)
 	if isSSL {
-		err = e.SendWithTLS(hostAddr, auth, &tls.Config{ServerName: host})
-	} else {
-		err = e.Send(hostAddr, auth)
+		return e.SendWithTLS(hostAddr, auth, &tls.Config{ServerName: host})
 	}
-	return err
+	return e.Send(hostAddr, auth)
 }
 
 // LoginAuth 用于IBM、微软邮箱服务器的LOGIN认证方式

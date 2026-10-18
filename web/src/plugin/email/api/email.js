@@ -1,29 +1,13 @@
 import service from '@/utils/request'
-// @Tags System
-// @Summary 发送测试邮件
-// @Security ApiKeyAuth
-// @Produce  application/json
-// @Success 200 {string} string "{"success":true,"data":{},"msg":"发送成功"}"
-// @Router /email/emailTest [post]
-export const emailTest = (data) => {
-  return service({
-    url: '/email/emailTest',
-    method: 'post',
-    data
-  })
-}
 
-// @Tags System
-// @Summary 发送邮件
-// @Security ApiKeyAuth
-// @Produce  application/json
-// @Param data body email_response.Email true "发送邮件必须的参数"
-// @Success 200 {string} string "{"success":true,"data":{},"msg":"发送成功"}"
-// @Router /email/sendEmail [post]
-export const sendEmail = (data) => {
-  return service({
-    url: '/email/sendEmail',
-    method: 'post',
-    data
-  })
-}
+export const listSender = () => service({ url: '/email/sender', method: 'get' })
+export const createSender = (data) => service({ url: '/email/sender', method: 'post', data })
+export const updateSender = (data) => service({ url: '/email/sender', method: 'put', data })
+export const deleteSender = (data) => service({ url: '/email/sender', method: 'delete', data })
+
+export const listReceiver = () => service({ url: '/email/receiver', method: 'get' })
+export const createReceiver = (data) => service({ url: '/email/receiver', method: 'post', data })
+export const updateReceiver = (data) => service({ url: '/email/receiver', method: 'put', data })
+export const deleteReceiver = (data) => service({ url: '/email/receiver', method: 'delete', data })
+
+export const sendByAuth = (data) => service({ url: '/email/sendByAuth', method: 'post', data })

@@ -10,10 +10,18 @@ type EmailRouter struct{}
 
 func (s *EmailRouter) InitEmailRouter(Router *gin.RouterGroup) {
 	emailRouter := Router.Use(middleware.OperationRecord())
-	EmailApi := api.ApiGroupApp.EmailApi.EmailTest
-	SendEmail := api.ApiGroupApp.EmailApi.SendEmail
+	EmailApi := api.ApiGroupApp.EmailApi
 	{
-		emailRouter.POST("emailTest", EmailApi)  // 发送测试邮件
-		emailRouter.POST("sendEmail", SendEmail) // 发送邮件
+		emailRouter.POST("emailTest", EmailApi.EmailTest)
+		emailRouter.POST("sendEmail", EmailApi.SendEmail)
+		emailRouter.POST("sendByAuth", EmailApi.SendByAuth)
+		emailRouter.GET("sender", EmailApi.ListSender)
+		emailRouter.POST("sender", EmailApi.CreateSender)
+		emailRouter.PUT("sender", EmailApi.UpdateSender)
+		emailRouter.DELETE("sender", EmailApi.DeleteSender)
+		emailRouter.GET("receiver", EmailApi.ListReceiver)
+		emailRouter.POST("receiver", EmailApi.CreateReceiver)
+		emailRouter.PUT("receiver", EmailApi.UpdateReceiver)
+		emailRouter.DELETE("receiver", EmailApi.DeleteReceiver)
 	}
 }

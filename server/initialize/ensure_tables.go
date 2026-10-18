@@ -59,6 +59,8 @@ func (e *ensureTables) MigrateTable(ctx context.Context) (context.Context, error
 		sysModel.SysLoginLog{},
 		sysModel.SysApiToken{},
 		sysModel.FeishuAuth{},
+		sysModel.EmailSender{},
+		sysModel.EmailReceiver{},
 		adapter.CasbinRule{},
 
 		example.ExaFile{},

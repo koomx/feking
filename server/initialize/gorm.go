@@ -66,6 +66,8 @@ func RegisterTables() {
 		system.SysApiToken{},
 		system.SysLoginLog{},
 		system.FeishuAuth{},
+		system.EmailSender{},
+		system.EmailReceiver{},
 
 		example.ExaFile{},
 		example.ExaCustomer{},
