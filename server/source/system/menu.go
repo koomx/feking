@@ -114,6 +114,10 @@ func (i *initMenu) InitializeData(ctx context.Context) (next context.Context, er
 		{MenuLevel: 1, Hidden: false, ParentId: menuNameMap["plugin"], Path: "pubPlug", Name: "pubPlug", Component: "view/systemTools/pubPlug/pubPlug.vue", Sort: 3, Meta: Meta{Title: "打包插件", Icon: "files"}},
 		{MenuLevel: 1, Hidden: false, ParentId: menuNameMap["plugin"], Path: "plugin-email", Name: "plugin-email", Component: "plugin/email/view/index.vue", Sort: 4, Meta: Meta{Title: "邮件插件", Icon: "message"}},
 		{MenuLevel: 1, Hidden: false, ParentId: menuNameMap["plugin"], Path: "anInfo", Name: "anInfo", Component: "plugin/announcement/view/info.vue", Sort: 5, Meta: Meta{Title: "公告管理[示例]", Icon: "scaleToOriginal"}},
+		{MenuLevel: 1, Hidden: false, ParentId: menuNameMap["plugin"], Path: "wechatConfigManager", Name: "wechatConfigManager", Component: "plugin/wechat/view/index.vue", Sort: 6, Meta: Meta{Title: "微信模块", Icon: "chat-dot-round"}},
+		{MenuLevel: 1, Hidden: false, ParentId: menuNameMap["plugin"], Path: "wxpayexample", Name: "wxpayexample", Component: "plugin/wxpay/view/index.vue", Sort: 7, Meta: Meta{Title: "微信支付", Icon: "wallet"}},
+		{MenuLevel: 1, Hidden: false, ParentId: menuNameMap["plugin"], Path: "feishu", Name: "feishu", Component: "plugin/feishu/view/index.vue", Sort: 8, Meta: Meta{Title: "飞书推送", Icon: "promotion"}},
+		{MenuLevel: 1, Hidden: false, ParentId: menuNameMap["plugin"], Path: "dingding", Name: "dingding", Component: "plugin/notify/view/index.vue", Sort: 9, Meta: Meta{Title: "钉钉推送", Icon: "bell"}},
 	}
 
 	// 创建子菜单

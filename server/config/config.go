@@ -6,7 +6,11 @@ type Server struct {
 	Redis     Redis   `mapstructure:"redis" json:"redis" yaml:"redis"`
 	RedisList []Redis `mapstructure:"redis-list" json:"redis-list" yaml:"redis-list"`
 	Mongo     Mongo   `mapstructure:"mongo" json:"mongo" yaml:"mongo"`
-	Email     Email   `mapstructure:"email" json:"email" yaml:"email"`
+	Email    Email    `mapstructure:"email" json:"email" yaml:"email"`
+	Wechat   Wechat   `mapstructure:"wechat" json:"wechat" yaml:"wechat"`
+	Wxpay    Wxpay    `mapstructure:"wxpay" json:"wxpay" yaml:"wxpay"`
+	Feishu   Feishu   `mapstructure:"feishu" json:"feishu" yaml:"feishu"`
+	DingDing DingDing `mapstructure:"dingding" json:"dingding" yaml:"dingding"`
 	System    System  `mapstructure:"system" json:"system" yaml:"system"`
 	Captcha   Captcha `mapstructure:"captcha" json:"captcha" yaml:"captcha"`
 	// auto
