@@ -9,7 +9,7 @@ autocode:
     web: web/src
     root: /Users/cyclone/github/koomx/feking
     server: server
-    module: github.com/koomx/feking/server
+    module: github.com/flipped-aurora/gin-vue-admin/server
     ai-path: ""
 aws-s3:
     bucket: xxxxx-10005608
@@ -18,7 +18,7 @@ aws-s3:
     secret-id: your-secret-id
     secret-key: your-secret-key
     base-url: https://gin.vue.admin
-    path-prefix: github.com/koomx/feking/server
+    path-prefix: github.com/flipped-aurora/gin-vue-admin/server
     s3-force-path-style: false
     disable-ssl: false
 captcha:
@@ -68,8 +68,8 @@ db-list:
 disk-list:
     - mount-point: /
 email:
-    to: lijippy@163.com
-    from: lijippy@163.com
+    to: xxx@qq.com
+    from: xxx@163.com
     host: smtp.163.com
     secret: xxx
     nickname: test
@@ -85,7 +85,7 @@ hua-wei-obs:
     access-key: you-access-key
     secret-key: you-secret-key
 jwt:
-    signing-key: f5b619a6-63e0-4180-b2cd-9d40087829c7
+    signing-key: 3b6e3e8a-9c50-4ab5-9ac6-512aa9453b41
     expires-time: 7d
     buffer-time: 1d
     issuer: qmPlus
@@ -220,7 +220,7 @@ sqlite:
     prefix: ""
     port: ""
     config: ""
-    db-name: gva
+    db-name: kumo
     username: ""
     password: ""
     path: db
@@ -249,10 +249,10 @@ tencent-cos:
     secret-id: your-secret-id
     secret-key: your-secret-key
     base-url: https://gin.vue.admin
-    path-prefix: github.com/koomx/feking/server
+    path-prefix: github.com/flipped-aurora/gin-vue-admin/server
 zap:
     level: info
-    prefix: '[github.com/koomx/feking/server]'
+    prefix: '[github.com/flipped-aurora/gin-vue-admin/server]'
     format: console
     director: log
     encode-level: LowercaseColorLevelEncoder
