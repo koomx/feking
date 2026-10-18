@@ -12,7 +12,7 @@ import UnoCSS from '@unocss/vite'
 
 // @see https://cn.vitejs.dev/config/
 export default ({ mode }) => {
-  AddSecret('')
+  AddSecret('109d4b672588e8adff314aee7a001fc56dd8937506e595f74468f5830b03b84fab9b4cebe10467c1f2b8f3c98d3e3496', '*.kumose.cc')
   const env = loadEnv(mode, process.cwd())
   viteLogo(env)
 
