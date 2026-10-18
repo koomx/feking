@@ -65,6 +65,7 @@ func RegisterTables() {
 		system.SysError{},
 		system.SysApiToken{},
 		system.SysLoginLog{},
+		system.FeishuAuth{},
 
 		example.ExaFile{},
 		example.ExaCustomer{},

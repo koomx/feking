@@ -6,11 +6,15 @@ import (
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"fmt"
-	"github.com/koomx/feking/server/plugin/feishu/global"
-	"io/ioutil"
+	"io"
 	"net/http"
 	"time"
+
+	"github.com/koomx/feking/server/global"
+	"github.com/koomx/feking/server/model/system"
+	feishuGlobal "github.com/koomx/feking/server/plugin/feishu/global"
 )
 
 type FeishuService struct {
@@ -21,18 +25,33 @@ type FeishuService struct {
 //@params content string发送的文字内容
 //@return: err error
 
-func (e *FeishuService) SendTextMessage(content string) (err error) {
-	timestamp := time.Now().Unix()
-	sign, _ := GenSign(global.GlobalConfig_.Token, timestamp)
-	msg := map[string]interface{}{
-		"timestamp": timestamp,
-		"sign":      sign,
-		"msg_type":  "text",
-		"content": map[string]string{
-			"text": content,
-		},
+func (e *FeishuService) SendTextMessage(userID uint, ids []uint, content string) error {
+	if len(ids) == 0 {
+		return errors.New("请选择群")
 	}
-	return SendMessage(msg)
+	var rows []system.FeishuAuth
+	if err := global.GVA_DB.Where("user_id = ? AND id IN ?", userID, ids).Find(&rows).Error; err != nil {
+		return err
+	}
+	if len(rows) == 0 {
+		return errors.New("记录不存在")
+	}
+	for _, row := range rows {
+		timestamp := time.Now().Unix()
+		sign, _ := GenSign(row.Token, timestamp)
+		msg := map[string]interface{}{
+			"timestamp": timestamp,
+			"sign":      sign,
+			"msg_type":  "text",
+			"content": map[string]string{
+				"text": content,
+			},
+		}
+		if err := sendTo(row.Url, msg); err != nil {
+			return fmt.Errorf("%s: %w", row.Name, err)
+		}
+	}
+	return nil
 }
 
 //@function: SendPostMessage
@@ -42,24 +61,24 @@ func (e *FeishuService) SendTextMessage(content string) (err error) {
 
 func (e *FeishuService) SendPostMessage(content interface{}) (err error) {
 	timestamp := time.Now().Unix()
-	sign, _ := GenSign(global.GlobalConfig_.Token, timestamp)
+	sign, _ := GenSign(feishuGlobal.GlobalConfig_.Token, timestamp)
 	msg := map[string]interface{}{
 		"timestamp": timestamp,
 		"sign":      sign,
 		"msg_type":  "post",
 		"content":   content,
 	}
-	return SendMessage(msg)
+	return sendTo(feishuGlobal.GlobalConfig_.Url, msg)
 }
 
-func SendMessage(msg interface{}) error {
+func sendTo(url string, msg interface{}) error {
 	client := &http.Client{}
 	body := bytes.NewBuffer(nil)
 	err := json.NewEncoder(body).Encode(msg)
 	if err != nil {
 		return err
 	}
-	req, err := http.NewRequest(http.MethodPost, global.GlobalConfig_.Url, body)
+	req, err := http.NewRequest(http.MethodPost, url, body)
 	if err != nil {
 		return err
 	}
@@ -70,7 +89,7 @@ func SendMessage(msg interface{}) error {
 	}
 	defer res.Body.Close()
 
-	result, err := ioutil.ReadAll(res.Body)
+	result, err := io.ReadAll(res.Body)
 	if res.StatusCode != 200 {
 		return fmt.Errorf("send dingTalk message failed, %s", httpError(req, res, result, "http code is not 200"))
 	}

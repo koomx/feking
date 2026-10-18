@@ -4,6 +4,8 @@ package response
 // https://www.feishu.cn/hc/zh-CN/articles/360024984973#lineguid-CdVcCt
 
 type TextFeishu struct { // 信息结构体
+	ID      uint   `json:"ID"`
+	IDs     []uint `json:"IDs"`
 	Content string `json:"content"` // 发送的内容
 }
 
