@@ -2,6 +2,7 @@ package system
 
 import (
 	"context"
+
 	"github.com/google/uuid"
 	sysModel "github.com/koomx/feking/server/model/system"
 	"github.com/koomx/feking/server/service/system"
@@ -59,7 +60,7 @@ func (i *initUser) InitializeData(ctx context.Context) (next context.Context, er
 			UUID:        uuid.New(),
 			Username:    "admin",
 			Password:    adminPassword,
-			NickName:    "Mr.奇淼",
+			NickName:    "Jeff",
 			HeaderImg:   "https://qmplusimg.henrongyi.top/gva_header.jpg",
 			AuthorityId: 888,
 			Phone:       "17611111111",

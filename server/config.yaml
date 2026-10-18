@@ -68,8 +68,8 @@ db-list:
 disk-list:
     - mount-point: /
 email:
-    to: xxx@qq.com
-    from: xxx@163.com
+    to: lijippy@163.com
+    from: lijippy@163.com
     host: smtp.163.com
     secret: xxx
     nickname: test
