@@ -54,6 +54,35 @@ func (e *FeishuService) SendTextMessage(userID uint, ids []uint, content string)
 	return nil
 }
 
+func (e *FeishuService) SendTextTo(ids []uint, content string) error {
+	if len(ids) == 0 {
+		return errors.New("请选择群")
+	}
+	var rows []system.FeishuAuth
+	if err := global.GVA_DB.Where("id IN ?", ids).Find(&rows).Error; err != nil {
+		return err
+	}
+	if len(rows) != len(ids) {
+		return errors.New("飞书群不存在")
+	}
+	for _, row := range rows {
+		timestamp := time.Now().Unix()
+		sign, _ := GenSign(row.Token, timestamp)
+		msg := map[string]interface{}{
+			"timestamp": timestamp,
+			"sign":      sign,
+			"msg_type":  "text",
+			"content": map[string]string{
+				"text": content,
+			},
+		}
+		if err := sendTo(row.Url, msg); err != nil {
+			return fmt.Errorf("%s: %w", row.Name, err)
+		}
+	}
+	return nil
+}
+
 //@function: SendPostMessage
 //@description: 发送飞书文字信息
 //@params content string发送的文字内容
