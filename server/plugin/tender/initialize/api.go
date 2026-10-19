@@ -17,6 +17,9 @@ func Api(ctx context.Context) {
 		{Path: "/tenderSite", Description: "新增招标网址", ApiGroup: "招标网址", Method: "POST"},
 		{Path: "/tenderSite", Description: "修改招标网址", ApiGroup: "招标网址", Method: "PUT"},
 		{Path: "/tenderSite", Description: "删除招标网址", ApiGroup: "招标网址", Method: "DELETE"},
+		{Path: "/tenderSite/export", Description: "导出招标网址", ApiGroup: "招标网址", Method: "GET"},
+		{Path: "/tenderSite/template", Description: "下载招标网址模板", ApiGroup: "招标网址", Method: "GET"},
+		{Path: "/tenderSite/import", Description: "导入招标网址", ApiGroup: "招标网址", Method: "POST"},
 	}
 	utils.RegisterApis(apis...)
 	e := casbinutil.GetCasbin()

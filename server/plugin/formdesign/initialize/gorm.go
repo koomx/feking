@@ -1,0 +1,18 @@
+package initialize
+
+import (
+	"context"
+	"fmt"
+	"github.com/koomx/feking/server/global"
+	"github.com/koomx/feking/server/plugin/formdesign/model"
+	"github.com/pkg/errors"
+	"go.uber.org/zap"
+)
+
+func Gorm(ctx context.Context) {
+	err := global.GVA_DB.WithContext(ctx).AutoMigrate(model.DynamicForm{})
+	if err != nil {
+		err = errors.Wrap(err, "注册表失败!")
+		zap.L().Error(fmt.Sprintf("%+v", err))
+	}
+}

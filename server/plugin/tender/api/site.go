@@ -2,6 +2,7 @@ package api
 
 import (
 	"strconv"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 	"github.com/koomx/feking/server/global"
@@ -85,6 +86,55 @@ func (a *TenderApi) Update(c *gin.Context) {
 		return
 	}
 	response.OkWithMessage("修改成功", c)
+}
+
+func (a *TenderApi) Export(c *gin.Context) {
+	format := c.DefaultQuery("format", "xlsx")
+	body, name, err := tenderService.Export(c.Query("regionCode"), c.Query("keyword"), format)
+	if err != nil {
+		response.FailWithMessage("导出失败", c)
+		return
+	}
+	writeFile(c, name, body)
+}
+
+func (a *TenderApi) Template(c *gin.Context) {
+	format := c.DefaultQuery("format", "xlsx")
+	body, name, err := tenderService.Template(format)
+	if err != nil {
+		response.FailWithMessage("导出失败", c)
+		return
+	}
+	writeFile(c, name, body)
+}
+
+func (a *TenderApi) Import(c *gin.Context) {
+	file, err := c.FormFile("file")
+	if err != nil {
+		response.FailWithMessage("请选择文件", c)
+		return
+	}
+	src, err := file.Open()
+	if err != nil {
+		response.FailWithMessage("读取文件失败", c)
+		return
+	}
+	defer src.Close()
+	result, err := tenderService.Import(file.Filename, src)
+	if err != nil {
+		response.FailWithMessage(err.Error(), c)
+		return
+	}
+	response.OkWithData(result, c)
+}
+
+func writeFile(c *gin.Context, name string, body []byte) {
+	contentType := "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+	if strings.HasSuffix(name, ".csv") {
+		contentType = "text/csv; charset=utf-8"
+	}
+	c.Header("Content-Disposition", "attachment; filename="+name)
+	c.Data(200, contentType, body)
 }
 
 func (a *TenderApi) Delete(c *gin.Context) {

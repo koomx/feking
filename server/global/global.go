@@ -9,6 +9,8 @@ import (
 	"github.com/qiniu/qmgo"
 
 	"github.com/koomx/feking/server/utils/timer"
+	"time"
+
 	"github.com/songzhibin97/gkit/cache/local_cache"
 
 	"golang.org/x/sync/singleflight"
@@ -38,7 +40,11 @@ var (
 	GVA_ACTIVE_DBNAME       *string
 	GVA_MCP_SERVER          *server.MCPServer
 	BlackCache              local_cache.Cache
-	lock                    sync.RWMutex
+	GVA_CACHE               interface {
+		Get(string) (any, bool)
+		Set(string, any, time.Duration)
+	}
+	lock sync.RWMutex
 )
 
 // GetGlobalDBByDBName 通过名称获取db list中的db

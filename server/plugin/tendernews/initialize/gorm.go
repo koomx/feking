@@ -24,5 +24,5 @@ func Gorm(ctx context.Context) {
 		zap.L().Error(fmt.Sprintf("%+v", errors.Wrap(err, "补齐招标新闻编号失败")))
 		return
 	}
-	_ = global.GVA_DB.Exec("ALTER TABLE tender_news ADD UNIQUE INDEX uk_tender_news_code (news_code)").Error
+	_ = global.GVA_DB.Exec("CREATE UNIQUE INDEX IF NOT EXISTS uk_tender_news_code ON tender_news (news_code)").Error
 }

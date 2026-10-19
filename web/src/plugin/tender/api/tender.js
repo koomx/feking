@@ -40,6 +40,33 @@ export const updateTender = (data) => {
   })
 }
 
+export const exportTender = (params) => {
+  return service({
+    url: '/tenderSite/export',
+    method: 'get',
+    params,
+    responseType: 'blob'
+  })
+}
+
+export const tenderTemplate = (params) => {
+  return service({
+    url: '/tenderSite/template',
+    method: 'get',
+    params,
+    responseType: 'blob'
+  })
+}
+
+export const importTender = (data) => {
+  return service({
+    url: '/tenderSite/import',
+    method: 'post',
+    data,
+    headers: { 'Content-Type': 'multipart/form-data' }
+  })
+}
+
 export const deleteTender = (params) => {
   return service({
     url: '/tenderSite',

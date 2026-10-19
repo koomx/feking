@@ -11,6 +11,7 @@ import (
 
 	"github.com/koomx/feking/server/global"
 	"github.com/koomx/feking/server/model/system"
+	casbinutil "github.com/koomx/feking/server/utils"
 )
 
 var (
@@ -123,6 +124,49 @@ func RegisterDictionaries(dictionaries ...system.SysDictionary) {
 	})
 	if err != nil {
 		zap.L().Error("注册字典失败", zap.Error(err))
+	}
+}
+
+func GrantApisToAdmin(apis []system.SysApi) {
+	enforcer := casbinutil.GetCasbin()
+	if enforcer == nil {
+		return
+	}
+	for _, item := range apis {
+		_, _ = enforcer.AddPolicy("888", item.Path, item.Method)
+	}
+}
+
+func GrantMenusToAdmin(names ...string) {
+	if global.GVA_DB == nil || len(names) == 0 {
+		return
+	}
+	var authority system.SysAuthority
+	if err := global.GVA_DB.Where("authority_id = ?", 888).First(&authority).Error; err != nil {
+		return
+	}
+	var menus []system.SysBaseMenu
+	if err := global.GVA_DB.Where("name IN ?", names).Find(&menus).Error; err != nil || len(menus) == 0 {
+		return
+	}
+	_ = global.GVA_DB.Model(&authority).Association("SysBaseMenus").Append(&menus)
+}
+
+func GrantMenuButtons(menuName string, buttons []system.SysBaseMenuBtn) {
+	if global.GVA_DB == nil || menuName == "" || len(buttons) == 0 {
+		return
+	}
+	var menu system.SysBaseMenu
+	if err := global.GVA_DB.Where("name = ?", menuName).First(&menu).Error; err != nil {
+		return
+	}
+	for _, button := range buttons {
+		row := system.SysBaseMenuBtn{Name: button.Name, Desc: button.Desc, SysBaseMenuID: menu.ID}
+		if err := global.GVA_DB.Where("sys_base_menu_id = ? AND name = ?", menu.ID, button.Name).FirstOrCreate(&row).Error; err != nil {
+			continue
+		}
+		grant := system.SysAuthorityBtn{AuthorityId: 888, SysMenuID: menu.ID, SysBaseMenuBtnID: row.ID}
+		_ = global.GVA_DB.Where("authority_id = ? AND sys_menu_id = ? AND sys_base_menu_btn_id = ?", 888, menu.ID, row.ID).FirstOrCreate(&grant).Error
 	}
 }
 

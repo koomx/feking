@@ -4,11 +4,28 @@ import (
 	"gorm.io/gorm"
 )
 
+const MaxPageSize = 500
+
 // PageInfo Paging common input parameter structure
 type PageInfo struct {
 	Page     int    `json:"page" form:"page"`         // 页码
 	PageSize int    `json:"pageSize" form:"pageSize"` // 每页大小
 	Keyword  string `json:"keyword" form:"keyword"`   // 关键字
+}
+
+func (r *PageInfo) LimitOffset() (int, int) {
+	page := r.Page
+	if page <= 0 {
+		page = 1
+	}
+	size := r.PageSize
+	if size <= 0 {
+		size = 20
+	}
+	if size > MaxPageSize {
+		size = MaxPageSize
+	}
+	return size, (page - 1) * size
 }
 
 func (r *PageInfo) Paginate() func(db *gorm.DB) *gorm.DB {

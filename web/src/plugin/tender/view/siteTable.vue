@@ -19,6 +19,12 @@
         <el-input v-model="keyword" clearable placeholder="名称或网址" class="w-44" @keyup.enter="reload" @clear="reload" />
         <el-button type="primary" @click="reload">查询</el-button>
         <el-button v-if="manage" type="primary" @click="openCreate">新增</el-button>
+        <el-button v-if="manage" @click="download('xlsx')">导出 Excel</el-button>
+        <el-button v-if="manage" @click="download('csv')">导出 CSV</el-button>
+        <el-button v-if="manage" @click="downloadTemplate">下载模板</el-button>
+        <el-upload v-if="manage" :show-file-list="false" accept=".xlsx,.csv" :http-request="importFile">
+          <el-button>导入</el-button>
+        </el-upload>
       </div>
       <el-table :data="list" row-key="ID" empty-text="还没有招标网址">
         <el-table-column label="编号" prop="siteCode" width="110" />
@@ -92,7 +98,7 @@
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { listChildren } from '@/plugin/region/api/region'
-import { createTender, deleteTender, listTender, updateTender } from '@/plugin/tender/api/tender'
+import { createTender, deleteTender, exportTender, importTender, listTender, tenderTemplate, updateTender } from '@/plugin/tender/api/tender'
 
 defineOptions({ name: 'TenderSiteTable' })
 
@@ -282,6 +288,41 @@ const save = async () => {
   if (res.code === 0) {
     ElMessage.success(form.ID ? '修改成功' : '添加成功')
     visible.value = false
+    load()
+  }
+}
+
+const saveBlob = (res, filename) => {
+  const blob = res.data instanceof Blob ? res.data : new Blob([res.data])
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(blob)
+  link.download = filename
+  link.click()
+  URL.revokeObjectURL(link.href)
+}
+
+const download = async (format) => {
+  const res = await exportTender({ regionCode: filterRegionCode(), keyword: keyword.value, format })
+  saveBlob(res, format === 'csv' ? 'tender-sites.csv' : 'tender-sites.xlsx')
+}
+
+const downloadTemplate = async () => {
+  const res = await tenderTemplate({ format: 'xlsx' })
+  saveBlob(res, 'tender-sites-template.xlsx')
+}
+
+const importFile = async (option) => {
+  const data = new FormData()
+  data.append('file', option.file)
+  const res = await importTender(data)
+  if (res.code === 0) {
+    const created = res.data?.created || 0
+    const updated = res.data?.updated || 0
+    const errors = res.data?.errors || []
+    ElMessage.success(`新增 ${created} 条，更新 ${updated} 条`)
+    if (errors.length) {
+      ElMessage.warning(errors.join('；'))
+    }
     load()
   }
 }
