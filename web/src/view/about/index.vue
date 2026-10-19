@@ -43,7 +43,7 @@
         </el-card>
         <el-card class="min-w-96 mt-5">
           <template #header>
-            <div>flipped-aurora团队</div>
+            <div>KUMO团队</div>
           </template>
           <div>
             <div class="w-full flex items-center justify-center">

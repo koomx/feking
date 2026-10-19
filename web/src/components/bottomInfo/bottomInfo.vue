@@ -23,7 +23,7 @@
         <a
           class="font-bold text-active"
           href="https://github.com/flipped-aurora"
-          >flipped-aurora团队</a
+          >KUMO团队</a
         >
       </span>
     </div>
