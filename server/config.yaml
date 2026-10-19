@@ -78,22 +78,6 @@ wxpay:
     mch-api-v2-key: ""
     cert-path: ""
     key-path: ""
-feishu:
-    url: "https://open.feishu.cn/open-apis/bot/v2/hook/455b354e-4628-43f3-8004-044377ffc6c5"
-    token: "LU8BrHhpkaIZ5emi4wuT3f"
-dingding:
-    url: ""
-    token: ""
-    secret: ""
-email:
-    to: xxx@qq.com
-    from: xxx@163.com
-    host: smtp.163.com
-    secret: xxx
-    nickname: test
-    port: 465
-    is-ssl: true
-    is-loginauth: false
 excel:
     dir: ./resource/excel/
 hua-wei-obs:
