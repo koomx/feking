@@ -99,6 +99,8 @@
   "/src/plugin/tender/view/index.vue": "TenderSite",
   "/src/plugin/tender/view/siteMap.vue": "TenderSiteMap",
   "/src/plugin/tender/view/siteTable.vue": "TenderSiteTable",
+  "/src/plugin/tendernews/view/index.vue": "TenderNews",
+  "/src/plugin/tendernews/view/map.vue": "TenderNewsMap",
   "/src/plugin/wechat/view/index.vue": "Wechat",
   "/src/plugin/wxpay/view/index.vue": "Index"
 }
