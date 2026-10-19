@@ -2,6 +2,7 @@
   <div class="gva-table-box">
     <div class="gva-btn-list flex-wrap">
       <el-radio-group v-model="level" @change="onLevelChange">
+        <el-radio-button :value="0">全国</el-radio-button>
         <el-radio-button :value="1">省</el-radio-button>
         <el-radio-button :value="2">市</el-radio-button>
         <el-radio-button :value="3">县/区</el-radio-button>
@@ -42,7 +43,7 @@
     <el-table :data="list" row-key="code" empty-text="没有区划">
       <el-table-column label="名称" min-width="160">
         <template #default="{ row }">
-          <el-button v-if="row.level < 3" link type="primary" @click="drill(row)">{{ row.name }}</el-button>
+          <el-button v-if="row.level > 0 && row.level < 3" link type="primary" @click="drill(row)">{{ row.name }}</el-button>
           <span v-else>{{ row.name }}</span>
         </template>
       </el-table-column>

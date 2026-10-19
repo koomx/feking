@@ -91,9 +91,14 @@
   "/src/plugin/auto/view/installPlugin/index.vue": "Index",
   "/src/plugin/auto/view/pubPlug/pubPlug.vue": "PubPlug",
   "/src/plugin/auto/view/skills/index.vue": "Index",
+  "/src/plugin/email/view/authPanel.vue": "AuthPanel",
   "/src/plugin/email/view/index.vue": "Email",
   "/src/plugin/feishu/view/index.vue": "Feishu",
   "/src/plugin/notify/view/index.vue": "Dingding",
+  "/src/plugin/region/view/index.vue": "Region",
+  "/src/plugin/tender/view/index.vue": "TenderSite",
+  "/src/plugin/tender/view/siteMap.vue": "TenderSiteMap",
+  "/src/plugin/tender/view/siteTable.vue": "TenderSiteTable",
   "/src/plugin/wechat/view/index.vue": "Wechat",
   "/src/plugin/wxpay/view/index.vue": "Index"
 }

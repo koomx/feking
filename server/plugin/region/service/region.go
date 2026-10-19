@@ -20,7 +20,7 @@ func (s *RegionService) Seed() error {
 		return err
 	}
 	if count > 0 {
-		return nil
+		return s.ensureNational()
 	}
 	var rows []model.Region
 	if err := json.Unmarshal(data.JSON, &rows); err != nil {
@@ -29,7 +29,26 @@ func (s *RegionService) Seed() error {
 	for i := range rows {
 		rows[i].Enabled = 1
 	}
-	return global.GVA_DB.CreateInBatches(rows, 200).Error
+	if err := global.GVA_DB.CreateInBatches(rows, 200).Error; err != nil {
+		return err
+	}
+	return s.ensureNational()
+}
+
+func (s *RegionService) ensureNational() error {
+	var count int64
+	if err := global.GVA_DB.Model(&model.Region{}).Where("code = ?", "000000000000").Count(&count).Error; err != nil {
+		return err
+	}
+	if count > 0 {
+		return nil
+	}
+	return global.GVA_DB.Create(&model.Region{
+		Code:    "000000000000",
+		Name:    "全国",
+		Level:   0,
+		Enabled: 1,
+	}).Error
 }
 
 func (s *RegionService) Children(parentCode string) ([]model.RegionView, error) {
