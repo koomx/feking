@@ -91,6 +91,7 @@
   "/src/plugin/auto/view/installPlugin/index.vue": "Index",
   "/src/plugin/auto/view/pubPlug/pubPlug.vue": "PubPlug",
   "/src/plugin/auto/view/skills/index.vue": "Index",
+  "/src/plugin/crawl/view/index.vue": "Crawl",
   "/src/plugin/dashboard/components/chartRenderer.vue": "ChartRenderer",
   "/src/plugin/dashboard/components/panelEditor.vue": "PanelEditor",
   "/src/plugin/dashboard/view/config.vue": "DashboardConfig",

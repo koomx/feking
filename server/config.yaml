@@ -199,8 +199,8 @@ qiniu:
     use-https: false
     use-cdn-domains: false
 redis:
-    name: ""
-    addr: 127.0.0.1:6379
+    name: "store"
+    addr: 127.0.0.1:6666
     password: ""
     db: 0
     useCluster: false
