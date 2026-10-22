@@ -15,10 +15,10 @@ import (
 )
 
 type PageInput struct {
-	URL         string `json:"url"`
-	Content     string `json:"content"`
-	SiteID      uint   `json:"siteId"`
-	MapID       uint   `json:"mapId"`
+	URL        string `json:"url"`
+	Content    string `json:"content"`
+	SiteID     uint   `json:"siteId"`
+	MapID      uint   `json:"mapId"`
 	Title      string `json:"title"`
 	StatusCode int    `json:"statusCode"`
 	LabelID    uint   `json:"labelId"`
@@ -210,18 +210,42 @@ func ListPageSites() ([]model.CrawlSite, error) {
 	return list, err
 }
 
+func PageStored(rawURL string) bool {
+	rawURL = strings.TrimSpace(rawURL)
+	if rawURL == "" {
+		return false
+	}
+	sum := sha1.Sum([]byte(rawURL))
+	var n int64
+	err := global.GVA_DB.Model(&model.CrawlPage{}).Where("page_key = ?", hex.EncodeToString(sum[:])).Count(&n).Error
+	return err == nil && n > 0
+}
+
+func SaveDownloaded(siteID, mapID uint, rawURL, title, content string, statusCode int) error {
+	_, err := savePage(PageInput{
+		URL: rawURL, Content: content, SiteID: siteID, MapID: mapID, Title: title, StatusCode: statusCode,
+	}, true)
+	return err
+}
+
 func SavePage(in PageInput) (model.CrawlPage, error) {
+	return savePage(in, false)
+}
+
+func savePage(in PageInput, downloaded bool) (model.CrawlPage, error) {
 	in.URL = strings.TrimSpace(in.URL)
 	in.Title = strings.TrimSpace(in.Title)
-	if in.URL == "" || strings.TrimSpace(in.Content) == "" || in.SiteID == 0 || in.LabelID == 0 {
+	if in.URL == "" || strings.TrimSpace(in.Content) == "" || in.SiteID == 0 || (!downloaded && in.LabelID == 0) {
 		return model.CrawlPage{}, errors.New("地址、内容、站点和网页分类都要填")
 	}
 	if err := nodeExists(in.SiteID, in.MapID); err != nil {
 		return model.CrawlPage{}, err
 	}
-	var label model.CrawlLabel
-	if err := global.GVA_DB.First(&label, in.LabelID).Error; err != nil {
-		return model.CrawlPage{}, errors.New("网页分类不存在")
+	if !downloaded {
+		var label model.CrawlLabel
+		if err := global.GVA_DB.First(&label, in.LabelID).Error; err != nil {
+			return model.CrawlPage{}, errors.New("网页分类不存在")
+		}
 	}
 	sum := sha1.Sum([]byte(in.URL))
 	pageKey := hex.EncodeToString(sum[:])

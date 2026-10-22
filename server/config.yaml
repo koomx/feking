@@ -245,6 +245,16 @@ system:
     use-mongo: false
     use-strict-auth: false
     disable-auto-migrate: false
+crawler:
+    env: prd
+    region: bj
+    discovery-addr: http://127.0.0.1:8888
+    scheduler-app: scheduler
+    monitor-app: monitor
+    downloader-app: downloader
+    start-scheduler: true
+    start-monitor: true
+    start-downloader: true
 tencent-cos:
     bucket: xxxxx-10005608
     region: ap-shanghai

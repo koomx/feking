@@ -29,6 +29,11 @@ func Menu(ctx context.Context) {
 			Component: "plugin/crawler/view/store.vue", Sort: 3,
 			Meta: model.Meta{Title: "存储", Icon: "document"},
 		},
+		model.SysBaseMenu{
+			Path: "crawlerRuntime", Name: "crawlerRuntime", Hidden: false,
+			Component: "plugin/crawler/view/runtime.vue", Sort: 4,
+			Meta: model.Meta{Title: "运行", Icon: "monitor"},
+		},
 	)
-	utils.GrantMenusToAdmin("crawlerPlatform", "crawlerConfig", "crawlerOrigin", "crawlerStore")
+	utils.GrantMenusToAdmin("crawlerPlatform", "crawlerConfig", "crawlerOrigin", "crawlerStore", "crawlerRuntime")
 }

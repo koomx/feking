@@ -133,4 +133,3 @@ func normalize(cfg model.Config) model.Config {
 	}
 	return cfg
 }
-

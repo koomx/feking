@@ -47,4 +47,8 @@ func (s *CrawlerRouter) InitRouter(Router *gin.RouterGroup) {
 	Router.GET("node-config", configApi.NodeConfigGet)
 	Router.PUT("node-config", configApi.NodeConfigSave)
 	Router.DELETE("node-config", configApi.NodeConfigDelete)
+	Router.POST("schedule/start", configApi.StartSchedule)
+	Router.GET("runtime", configApi.RuntimeComponents)
+	Router.GET("runtime/node", configApi.RuntimeNodes)
+	Router.GET("runtime/node/detail", configApi.RuntimeNode)
 }

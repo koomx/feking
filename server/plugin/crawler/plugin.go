@@ -5,6 +5,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/koomx/feking/server/plugin/crawler/initialize"
+	"github.com/koomx/feking/server/plugin/crawler/service"
 	interfaces "github.com/koomx/feking/server/utils/plugin/v2"
 )
 
@@ -24,4 +25,6 @@ func (p *plugin) Register(engine *gin.Engine) {
 	initialize.Menu(ctx)
 	initialize.Gorm(ctx)
 	initialize.Router(engine)
+	service.EnsureApps()
+	service.ApplyRuntime()
 }

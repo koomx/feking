@@ -194,6 +194,12 @@ export const deleteNodeConfig = (data) => {
   return service({ url: '/crawler/node-config', method: 'delete', data })
 }
 
+export const runtimeComponents = () => service({ url: '/crawler/runtime', method: 'get' })
+
+export const runtimeNodes = (params) => service({ url: '/crawler/runtime/node', method: 'get', params })
+
+export const runtimeNode = (params) => service({ url: '/crawler/runtime/node/detail', method: 'get', params })
+
 export const saveCrawlerSite = (data) => {
   return service({
     url: '/crawler/site',

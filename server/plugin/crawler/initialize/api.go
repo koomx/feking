@@ -48,6 +48,10 @@ func Api(ctx context.Context) {
 		{Path: "/crawler/node-config", Description: "读取节点配置", ApiGroup: "爬虫平台", Method: "GET"},
 		{Path: "/crawler/node-config", Description: "保存节点配置", ApiGroup: "爬虫平台", Method: "PUT"},
 		{Path: "/crawler/node-config", Description: "恢复节点通用配置", ApiGroup: "爬虫平台", Method: "DELETE"},
+		{Path: "/crawler/schedule/start", Description: "启动调度", ApiGroup: "爬虫平台", Method: "POST"},
+		{Path: "/crawler/runtime", Description: "爬虫组件状态", ApiGroup: "爬虫平台", Method: "GET"},
+		{Path: "/crawler/runtime/node", Description: "节点调度情况", ApiGroup: "爬虫平台", Method: "GET"},
+		{Path: "/crawler/runtime/node/detail", Description: "节点调度详情", ApiGroup: "爬虫平台", Method: "GET"},
 	}
 	utils.RegisterApis(apis...)
 	e := casbinutil.GetCasbin()

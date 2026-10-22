@@ -5,6 +5,7 @@ import (
 	_ "github.com/koomx/feking/server/plugin/crawl"
 	_ "github.com/koomx/feking/server/plugin/crawler"
 	_ "github.com/koomx/feking/server/plugin/dashboard"
+	_ "github.com/koomx/feking/server/plugin/discovery"
 	_ "github.com/koomx/feking/server/plugin/dataset"
 	_ "github.com/koomx/feking/server/plugin/auto"
 	_ "github.com/koomx/feking/server/plugin/exchange"
